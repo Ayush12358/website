@@ -32,8 +32,9 @@ type ContactEntry = {
 };
 
 const heroHighlights = [
-  "Software Engineering",
   "Machine Learning",
+  "C/C++",
+  "Systems Programming",
   "Computational Social Science",
 ];
 
@@ -45,7 +46,7 @@ const education: TimelineEntry[] = [
       "B.Tech in Computer Science Engineering (CSE)",
       "M.S. by Research in Computing and Human Sciences (Ongoing)",
       "Human Sciences Research Centre (HSRC) — Supervisor: Dr. Aniket Alam",
-      "Research Focus: Political Narratives & Electoral Systems in India",
+      "Research Focus: the Electoral System of India",
     ],
   },
   {
@@ -53,7 +54,7 @@ const education: TimelineEntry[] = [
     date: "2022 – 2024",
     lines: [
       "Design & Analysis of Software Systems",
-      "Human Science Lab (NLP Research)",
+      "Advanced Natural Language Processing",
     ],
   },
   {
@@ -87,12 +88,26 @@ const experiences: TaggedEntry[] = [
 
 const projects: ProjectEntry[] = [
   {
-    id: "ipl-strategy-lab",
-    title: "IPL Strategy Lab",
+    id: "nfs",
+    title: "NFS",
     description:
-      "Agentic AI cricket analytics platform using multi-agent architecture (Analyst → Strategist → Evaluator) with a self-healing code loop. Runs Python/Pandas in-browser via Pyodide (WASM) over 260K+ deliveries across all IPL seasons.",
-    tags: ["React", "Agentic AI", "Pyodide (WASM)", "Pandas"],
-    href: "https://ipl.ayushmaurya.online/",
+      "Distributed file-system control plane prototype in C with a split client, naming server, and storage server architecture. UDP broadcast discovery hands off to per-role TCP connections, with threaded listeners for registration, automatic host IP detection via getifaddrs/getnameinfo, and in-memory bookkeeping of active clients and storage nodes.",
+    tags: ["C", "Distributed Systems", "UDP Broadcast", "TCP", "Multithreading"],
+  },
+  {
+    id: "xv6",
+    title: "xv6",
+    description:
+      "Extended xv6 with custom system calls (getreadcount, sigalarm, sigreturn, waitx), timer-based alarms, process accounting, and copy-on-write fork() using shared physical pages, reference counting, and fault-driven page duplication. Includes pthread-based simulations for concurrent request processing and adaptive sorting workloads.",
+    tags: ["xv6", "Operating Systems", "Kernel Development", "Copy-on-Write", "Pthreads"],
+  },
+  {
+    id: "hoi-shell",
+    title: "Hoi-shell",
+    description:
+      "Custom Unix-like shell in C with prompt rendering, command sequencing via ;, background execution with &, and system command execution. Includes utilities for directory navigation, command logging/replay/purge, PID-based process inspection, and recursive file search.",
+    tags: ["C", "Makefile", "Linux", "Process Management", "Unix Shell"],
+    href: "https://github.com/Ayush12358/Hoi-shell",
   },
   {
     id: "crowdtwin",
@@ -118,36 +133,22 @@ const projects: ProjectEntry[] = [
     tags: ["Python", "NLP Research", "LLM Evaluation"],
     href: "https://github.com/Ayush12358/TempusLogic",
   },
-  {
-    id: "electoral-sim",
-    title: "ElectoralSim",
-    description:
-      "High-performance agent-based electoral simulation toolkit. Simulates 1M+ voter agents with 89x speedup via Polars & Numba, supports 8+ electoral systems across 11 country presets, and models voter psychology (Big Five, Moral Foundations) with social network opinion dynamics.",
-    tags: ["Python", "Agent-Based Modeling", "Polars", "Numba"],
-    href: "https://pypi.org/project/electoral-sim",
-  },
-  {
-    id: "nfs",
-    title: "NFS",
-    description:
-      "Distributed file-system control plane prototype in C with a split client, naming server, and storage server architecture. UDP broadcast discovery hands off to per-role TCP connections, with threaded listeners for registration, automatic host IP detection via getifaddrs/getnameinfo, and in-memory bookkeeping of active clients and storage nodes.",
-    tags: ["C", "Distributed Systems", "UDP Broadcast", "TCP", "Multithreading"],
-  },
-  {
-    id: "xv6",
-    title: "xv6",
-    description:
-      "Extended xv6 with custom system calls (getreadcount, sigalarm, sigreturn, waitx), timer-based alarms, process accounting, and copy-on-write fork() using shared physical pages, reference counting, and fault-driven page duplication. Includes pthread-based simulations for concurrent request processing and adaptive sorting workloads.",
-    tags: ["xv6", "Operating Systems", "Kernel Development", "Copy-on-Write", "Pthreads"],
-  },
-  {
-    id: "hoi-shell",
-    title: "Hoi-shell",
-    description:
-      "Custom Unix-like shell in C with prompt rendering, command sequencing via ;, background execution with &, and system command execution. Includes utilities for directory navigation, command logging/replay/purge, PID-based process inspection, and recursive file search.",
-    tags: ["C", "Makefile", "Linux", "Process Management", "Unix Shell"],
-    href: "https://github.com/Ayush12358/Hoi-shell",
-  },
+  // {
+  //   id: "electoral-sim",
+  //   title: "ElectoralSim",
+  //   description:
+  //     "High-performance agent-based electoral simulation toolkit. Simulates 1M+ voter agents with 89x speedup via Polars & Numba, supports 8+ electoral systems across 11 country presets, and models voter psychology (Big Five, Moral Foundations) with social network opinion dynamics.",
+  //   tags: ["Python", "Agent-Based Modeling", "Polars", "Numba"],
+  //   href: "https://pypi.org/project/electoral-sim",
+  // },
+  // {
+  //   id: "ipl-strategy-lab",
+  //   title: "IPL Strategy Lab",
+  //   description:
+  //     "Agentic AI cricket analytics platform using multi-agent architecture (Analyst → Strategist → Evaluator) with a self-healing code loop. Runs Python/Pandas in-browser via Pyodide (WASM) over 260K+ deliveries across all IPL seasons.",
+  //   tags: ["React", "Agentic AI", "Pyodide (WASM)", "Pandas"],
+  //   href: "https://ipl.ayushmaurya.online/",
+  // },
 ];
 
 const otherprojects: ProjectEntry[] = [
@@ -195,14 +196,14 @@ const otherprojects: ProjectEntry[] = [
     tags: [],
     href: "https://drive.google.com/drive/folders/12ZXtbmZpdcGo3j2tK9wqVYBc4WFLgdW4?usp=drive_link",
   },
-  {
-    id: "wordrop",
-    title: "WorDrop",
-    description:
-      "Android app for device automation. A background service listens for user-defined trigger hotwords via on-device Vosk speech recognition (~50MB local model, no cloud audio); trigger profiles map several phrase aliases to configurable action pipelines — pause media, torch, haptics, mute audio, clear clipboard, panic siren, or launch emergency apps.",
-    tags: ["Flutter", "Vosk Offline Speech", "Android"],
-    href: "https://github.com/Ayush12358/WorDrop",
-  },
+  // {
+  //   id: "wordrop",
+  //   title: "WorDrop",
+  //   description:
+  //     "Android app for device automation. A background service listens for user-defined trigger hotwords via on-device Vosk speech recognition (~50MB local model, no cloud audio); trigger profiles map several phrase aliases to configurable action pipelines — pause media, torch, haptics, mute audio, clear clipboard, panic siren, or launch emergency apps.",
+  //   tags: ["Flutter", "Vosk Offline Speech", "Android"],
+  //   href: "https://github.com/Ayush12358/WorDrop",
+  // },
 ];
 
 const contacts: ContactEntry[] = [
@@ -241,10 +242,10 @@ const expertise: Array<{ category: string; tags: string[] }> = [
     category: "ML & Data",
     tags: ["PyTorch", "Agentic AI", "Polars", "Numba", "Pandas", "Scikit-learn"],
   },
-  {
-    category: "Web & Mobile",
-    tags: ["React", "Next.js", "Flutter", "Tailwind CSS", "PWA", "Pyodide (WASM)", "Bun"],
-  },
+  // {
+  //   category: "Web & Mobile",
+  //   tags: ["React", "Next.js", "Flutter", "Tailwind CSS", "PWA", "Pyodide (WASM)", "Bun"],
+  // },
   {
     category: "Systems",
     tags: ["Linux", "System Design", "Systems Programming"],
@@ -254,7 +255,7 @@ const expertise: Array<{ category: string; tags: string[] }> = [
 const honours = [
   {
     title: "Bass Guitar & Ukulele",
-    description: "Bass guitarist in college band, ukulele player",
+    description: "Bass guitarist in a college fest, occasional ukulele player",
   },
   {
     title: "Sports",
@@ -966,11 +967,11 @@ export function App() {
             </div>
 
             <p className="resume-subtitle animate-fade-in" style={{ marginTop: '1rem' }}>
-              <DecryptText text="Computer Science Engineering student and researcher at IIIT Hyderabad" />
+              <DecryptText text="B.Tech CSE & M.S. by Research in Computing and Human Sciences at IIIT-H" />
             </p>
-            <p className="resume-subtitle animate-fade-in terminal-cursor" style={{ marginTop: '0rem' }}>
+            {/* <p className="resume-subtitle animate-fade-in terminal-cursor" style={{ marginTop: '0rem' }}>
               <DecryptText text="working at the intersection of computer science and human sciences." />
-            </p>
+            </p> */}
 
             <div className="hero-highlights animate-fade-in" style={{ marginTop: '0.75rem' }}>
               {heroHighlights.map(highlight => (
@@ -1073,7 +1074,7 @@ export function App() {
             ))}
           </section>
 
-          <section className="sidebar-section animate-fade-in">
+          {/* <section className="sidebar-section animate-fade-in">
             <h2><DecryptText text="Blog" /></h2>
             <div className="course-item">
               <h4>
@@ -1083,7 +1084,7 @@ export function App() {
               </h4>
               <p><DecryptText text="Writing on technology, design, and human sciences." /></p>
             </div>
-          </section>
+          </section> */}
 
 
         </div>
